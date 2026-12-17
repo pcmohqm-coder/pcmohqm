@@ -41,8 +41,8 @@ header.hd{position:sticky;top:0;z-index:70;background:rgba(5,2,3,.95);backdrop-f
 }
 
 /* بالای صفحه */
-.hero{position:relative;overflow:hidden;color:#fff;background:radial-gradient(900px 500px at 85% 10%,rgba(5,107,233,.55),transparent 60%),radial-gradient(700px 420px at 10% 90%,rgba(127,205,224,.28),transparent 60%),linear-gradient(160deg,var(--n9),var(--n8) 60%,#0b2a73)}
-.hero:before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.03) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.03) 1px,transparent 1px);background-size:44px 44px;mask-image:radial-gradient(ellipse at 50% 40%,#000 30%,transparent 78%);-webkit-mask-image:radial-gradient(ellipse at 50% 40%,#000 30%,transparent 78%)}
+.hero{position:relative;overflow:hidden;color:#fff;background:#030714}
+.hero:before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 50%,rgba(5,107,233,.08),transparent 72%);pointer-events:none}
 .hero .g{position:relative;z-index:1;display:grid;gap:10px;align-items:center;padding:32px 0 84px}
 .eyebrow{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);border-radius:99px;padding:5px 14px;font-size:13.5px;font-weight:700;color:var(--gold2);margin-bottom:14px}
 .eyebrow i{width:8px;height:8px;border-radius:50%;background:var(--gold);box-shadow:0 0 12px var(--gold)}
@@ -339,7 +339,8 @@ body{padding-top:67px}
 /* ===== لوگو موشن ===== */
 .lm{position:relative;width:100%;aspect-ratio:1;perspective:2600px;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
 .lmTilt{position:absolute;inset:0;transform-style:preserve-3d;transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg))}
-.lmL{position:absolute;display:block;max-width:none;pointer-events:none;will-change:transform,opacity;backface-visibility:hidden}
+.lmL{position:absolute;display:block;max-width:none;pointer-events:none;will-change:transform,opacity;backface-visibility:hidden}.lm-full{z-index:1000}
+.lm.assembledFinal .lmL:not(.lm-full){opacity:0!important}.lm.assembledFinal .lm-full{opacity:1!important}
 .lm:not(.idle) .lmL{opacity:0}
 .lm.idle .lmL{opacity:1;transform:translateZ(var(--z,0px))}
 .lmShine{position:absolute;inset:0;pointer-events:none;-webkit-mask-image:url(logo-motion/full.webp);mask-image:url(logo-motion/full.webp);-webkit-mask-size:100% 100%;mask-size:100% 100%;transform:translateZ(60px);opacity:0;background:linear-gradient(115deg,transparent 35%,rgba(255,255,255,.75) 50%,transparent 65%);background-size:260% 100%;background-position:130% 0;mix-blend-mode:soft-light}
@@ -369,8 +370,8 @@ body{padding-top:67px}
 .lm.idle:not(.calm) .lm-tech{animation:lmTech 5s ease-in-out infinite}
 @keyframes lmTech{0%,88%,100%{transform:translateZ(var(--z)) scale(1)}94%{transform:translateZ(var(--z)) scale(1.06)}}
 /* اینترو */
-#intro{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;background:radial-gradient(60vmax 60vmax at 50% 45%,#0a1a52 0%,#050203 70%);transition:background .9s ease,opacity .5s ease .75s;animation:introFail 0s 12s forwards}
-#intro:before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(127,205,224,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(127,205,224,.06) 1px,transparent 1px);background-size:46px 46px;mask-image:radial-gradient(circle at 50% 50%,#000 10%,transparent 70%);-webkit-mask-image:radial-gradient(circle at 50% 50%,#000 10%,transparent 70%)}
+#intro{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;background:#03050d;transition:opacity .5s ease .75s;animation:introFail 0s 12s forwards}
+#intro:before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 48%,rgba(5,107,233,.13),transparent 58%);pointer-events:none}
 #intro.out{background:transparent;opacity:0;pointer-events:none}
 @keyframes introFail{to{visibility:hidden;opacity:0;pointer-events:none}}
 #intro .lmStage{position:relative;width:min(78vw,52vh,460px);z-index:1}
