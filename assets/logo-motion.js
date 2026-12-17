@@ -7,7 +7,7 @@
   var POS = {
     phone: [44.792, 0.035, 17.118, 28.993],
     cable: [27.847, 24.375, 28.576, 23.507],
-    globe: [2.778, 5.382, 45.069, 59.931],
+    globe: [1.013, 2.399, 53.8, 78.63],
     pill: [38.785, 11.285, 5.451, 11.701],
     wifi: [61.493, 7.882, 23.542, 12.188],
     dot: [68.09, 17.083, 9.653, 8.854],
@@ -31,7 +31,7 @@
     var tilt = el('div', 'lmTilt'); box.appendChild(tilt);
     var imgs = {};
     function add(n, pos) {
-      var im = new Image(); im.src = DIR + n + '.webp'; im.alt = ''; im.decoding = 'async'; im.draggable = false;
+      var im = new Image(); im.src = DIR + n + '.webp?v=28'; im.alt = ''; im.decoding = 'async'; im.draggable = false;
       im.className = 'lmL lm-' + n; im.dataset.n = n;
       if (pos) { im.style.left = pos[0] + '%'; im.style.top = pos[1] + '%'; im.style.width = pos[2] + '%'; im.style.height = pos[3] + '%'; }
       else { im.style.left = '0'; im.style.top = '0'; im.style.width = '100%'; im.style.height = '100%'; }
