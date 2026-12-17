@@ -37,4 +37,4 @@
 b.onclick=function(){if(r.getAttribute('data-theme')==='dark')r.removeAttribute('data-theme');else r.setAttribute('data-theme','dark');try{localStorage.setItem('pcm_theme',r.getAttribute('data-theme')==='dark'?'dark':'light')}catch(e){}};
 try{fetch('api/',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action:'public_content'})}).then(function(x){return x.json()}).then(function(d){var s=d&&d.settings;if(!s)return;[].forEach.call(document.querySelectorAll('[data-k]'),function(el){var v=s[el.getAttribute('data-k')];if(v)el.textContent=v});}).catch(function(){})}catch(e){}
 })();
-</script><script src="assets/player.js" defer></script><script src="assets/bg3d.js?v=28" defer></script></body></html>
+</script><script src="assets/player.js" defer></script><script src="assets/bg3d.js?v=29" defer></script></body></html>
