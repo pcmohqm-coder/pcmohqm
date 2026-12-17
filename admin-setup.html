@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="fa-IR" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#050203">
+<title>راه‌اندازی مدیر | خدمات دیجیتال محمد</title>
+<link rel="icon" href="favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="32x32" href="assets/icons/favicon-32.png">
+<link rel="stylesheet" href="assets/fonts.css"><link rel="stylesheet" href="assets/app.css">
+<style>.pw{position:relative}.pw input{padding-inline-start:44px}.pw .eye{position:absolute;left:8px;top:50%;transform:translateY(-50%);border:0;background:none;cursor:pointer;font-size:17px;padding:6px;opacity:.7}.hide{display:none!important}</style>
+</head>
+<body>
+<div class="top"><div class="in"><a class="brand" href="./"><img src="assets/logo-main.png" alt=""><span>راه‌اندازی مدیر</span></a><a class="back" href="./">بازگشت به سایت ←</a></div></div>
+<main class="wrap"><div class="card authBox">
+<h1>تعریف نام کاربری و رمز مدیر</h1>
+<p class="sub">این صفحه برای ساختن (یا بازنشانی) ورود پنل مدیریت است. «کلید راه‌اندازی» همان مقداری است که خودتان در فایل <b dir="ltr">api/config.php</b> جلوی <b dir="ltr">setup_key</b> نوشته‌اید.</p>
+<form id="f" novalidate>
+<label for="k">کلید راه‌اندازی</label><div class="pw"><input id="k" class="ltr" dir="ltr" type="password" autocomplete="off"><button type="button" class="eye" data-eye="k" aria-label="نمایش">👁</button></div>
+<label for="u">نام کاربری دلخواه مدیر</label><input id="u" class="ltr" dir="ltr" autocomplete="username" autocapitalize="none" placeholder="مثلاً mohammad">
+<label for="p">رمز عبور (حداقل ۱۰ نویسه)</label><div class="pw"><input id="p" class="ltr" dir="ltr" type="password" autocomplete="new-password"><button type="button" class="eye" data-eye="p" aria-label="نمایش">👁</button></div>
+<label for="p2">تکرار رمز عبور</label><div class="pw"><input id="p2" class="ltr" dir="ltr" type="password" autocomplete="new-password"><button type="button" class="eye" data-eye="p2" aria-label="نمایش">👁</button></div>
+<button class="btn" type="submit">ذخیره</button>
+<div class="msg" id="m" role="alert"></div>
+</form>
+<div id="done" class="hide"><div class="msg ok" style="display:block">نام کاربری و رمز مدیر ذخیره شد.</div>
+<p class="note">برای امنیت، حالا در فایل api/config.php مقدار setup_key را خالی کنید ('').</p>
+<a class="btn" href="admin.html" style="text-align:center;display:block;margin-top:12px">ورود به پنل مدیریت ←</a></div>
+</div></main>
+<script src="assets/app.js"></script>
+<script>
+document.querySelectorAll('[data-eye]').forEach(b => b.onclick = () => { const i = document.getElementById(b.dataset.eye); i.type = i.type === 'password' ? 'text' : 'password'; });
+$('#f').onsubmit = async e => { e.preventDefault(); const m = $('#m'); clearMsg(m);
+  if ($('#p').value !== $('#p2').value) return show(m, 'رمز عبور و تکرار آن یکسان نیست.', 'err');
+  e.submitter.disabled = true;
+  let r; try { r = await (await fetch(API, { method: 'POST', credentials: 'same-origin', headers: { 'Content-Type': 'application/json', 'X-Requested-With': 'fetch' }, body: JSON.stringify({ action: 'admin_setup', setup_key: $('#k').value, username: $('#u').value, password: $('#p').value }) })).json(); } catch (x) { r = { ok: false, error: 'ارتباط با سرور برقرار نشد.' }; }
+  e.submitter.disabled = false;
+  if (!r.ok) return show(m, r.error, 'err');
+  $('#f').classList.add('hide'); $('#done').classList.remove('hide'); };
+</script>
+</body></html>

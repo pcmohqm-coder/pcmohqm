@@ -4,26 +4,30 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex">
-<meta name="theme-color" content="#06152d">
-<title>ورود و ثبت‌نام | خدمات فنی محمد</title>
+<meta name="theme-color" content="#050203">
+<title>ورود و ثبت‌نام | خدمات دیجیتال محمد</title>
 <link rel="icon" href="favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="32x32" href="assets/icons/favicon-32.png"><link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
 <link rel="stylesheet" href="assets/fonts.css"><link rel="stylesheet" href="assets/app.css">
+<style>.pw{position:relative}.pw input{padding-inline-start:44px}.pw .eye{position:absolute;left:8px;top:50%;transform:translateY(-50%);border:0;background:none;cursor:pointer;font-size:17px;padding:6px;opacity:.7}.hide{display:none!important}</style>
 </head>
 <body>
-<div class="top"><div class="in"><a class="brand" href="./"><img src="assets/logo-main.png" alt="لوگوی خدمات فنی محمد"><span>خدمات فنی محمد</span></a><a class="back" href="./">بازگشت به سایت ←</a></div></div>
+<div class="top"><div class="in"><a class="brand" href="./"><img src="assets/logo-main.png" alt="لوگوی خدمات دیجیتال محمد"><span>خدمات دیجیتال محمد</span></a><a class="back" href="./">بازگشت به سایت ←</a></div></div>
 <main class="wrap"><div class="card authBox">
 
 <!-- مرحله ۱: فرم -->
 <section id="stepForm">
-  <h1>به خدمات فنی محمد خوش آمدید</h1>
+  <h1>به خدمات دیجیتال محمد خوش آمدید</h1>
   <p class="sub">برای دسترسی به پنل و خدمات، وارد شوید یا ثبت‌نام کنید.</p>
   <div class="tabs" role="tablist"><button id="tabLogin" class="on" type="button">ورود</button><button id="tabSignup" type="button">ثبت‌نام</button></div>
 
   <form id="loginForm" novalidate>
-    <label for="lid">شماره موبایل یا ایمیل</label>
-    <input id="lid" class="ltr" dir="ltr" autocomplete="username" inputmode="email" placeholder="09123456789 یا name@email.com">
-    <p class="note">کد تأیید برای همین شماره یا ایمیل ارسال می‌شود؛ نیازی به رمز عبور نیست.</p>
-    <button class="btn" type="submit">دریافت کد ورود</button>
+    <label for="lemail">ایمیل</label>
+    <input id="lemail" class="ltr" dir="ltr" type="email" autocomplete="username" inputmode="email" placeholder="name@gmail.com">
+    <label for="lpass">رمز عبور</label>
+    <div class="pw"><input id="lpass" class="ltr" dir="ltr" type="password" autocomplete="current-password"><button type="button" class="eye" data-eye="lpass" aria-label="نمایش رمز">👁</button></div>
+    <button class="btn" type="submit">ورود</button>
+    <button class="btn sec" type="button" id="forgotBtn">فراموشی رمز عبور</button>
+    <p class="note">اگر قبلاً با کد وارد می‌شدید و رمز تعریف نکرده‌اید، «فراموشی رمز عبور» را بزنید.</p>
     <div class="msg" id="loginMsg" role="alert"></div>
   </form>
 
@@ -38,31 +42,44 @@
       <div><label for="ln">نام خانوادگی</label><input id="ln" autocomplete="family-name"></div>
     </div>
     <div id="bizBox" class="hide"><label for="bn">نام فروشگاه یا برند</label><input id="bn"></div>
-    <label for="mobile">شماره موبایل</label>
+    <label for="email">ایمیل (کد تأیید به همین ایمیل ارسال می‌شود)</label>
+    <input id="email" class="ltr" dir="ltr" type="email" autocomplete="email" placeholder="name@gmail.com">
+    <div class="row2">
+      <div><label for="pass">رمز عبور (حداقل ۸ نویسه)</label><div class="pw"><input id="pass" class="ltr" dir="ltr" type="password" autocomplete="new-password"><button type="button" class="eye" data-eye="pass" aria-label="نمایش رمز">👁</button></div></div>
+      <div><label for="pass2">تکرار رمز عبور</label><div class="pw"><input id="pass2" class="ltr" dir="ltr" type="password" autocomplete="new-password"><button type="button" class="eye" data-eye="pass2" aria-label="نمایش رمز">👁</button></div></div>
+    </div>
+    <label for="mobile">شماره موبایل <span style="font-weight:500;color:var(--muted)">(اختیاری)</span></label>
     <input id="mobile" class="ltr" dir="ltr" inputmode="tel" autocomplete="tel" placeholder="09123456789">
-    <label for="email">ایمیل</label>
-    <input id="email" class="ltr" dir="ltr" type="email" autocomplete="email" placeholder="name@email.com">
     <label for="desc">توضیحات <span style="font-weight:500;color:var(--muted)">(اختیاری)</span></label>
     <textarea id="desc" placeholder="مثلاً نوع فعالیت یا خدماتی که نیاز دارید"></textarea>
-    <label>کد تأیید به کدام روش ارسال شود؟</label>
-    <div class="chan"><label><input type="radio" name="chan" value="sms" checked> پیامک به موبایل</label><label><input type="radio" name="chan" value="email"> ایمیل</label></div>
     <label class="chk"><input type="checkbox" id="terms"><span>قوانین و شرایط استفاده از خدمات را می‌پذیرم.</span></label>
     <button class="btn" type="submit">ثبت‌نام و دریافت کد</button>
     <div class="msg" id="signupMsg" role="alert"></div>
+  </form>
+
+  <form id="forgotForm" class="hide" novalidate>
+    <h2 style="margin:0 0 6px;font-size:17px">بازیابی رمز عبور</h2>
+    <p class="sub">ایمیل حساب خود را وارد کنید تا کد بازیابی برایتان ارسال شود.</p>
+    <label for="femail">ایمیل</label>
+    <input id="femail" class="ltr" dir="ltr" type="email" autocomplete="email" placeholder="name@gmail.com">
+    <button class="btn" type="submit">ارسال کد</button>
+    <button class="btn sec" type="button" id="backLogin">بازگشت به ورود</button>
+    <div class="msg" id="forgotMsg" role="alert"></div>
   </form>
 </section>
 
 <!-- مرحله ۲: کد -->
 <section id="stepCode" class="hide">
-  <h1>کد تأیید را وارد کنید</h1>
+  <h1 id="codeTitle">کد تأیید را وارد کنید</h1>
   <p class="sub" id="codeSub"></p>
   <form id="codeForm" novalidate>
     <input id="code" class="code" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="------">
-    <button class="btn" type="submit">تأیید و ورود</button>
+    <div id="newPassBox" class="hide"><label for="npass">رمز عبور جدید (حداقل ۸ نویسه)</label><div class="pw"><input id="npass" class="ltr" dir="ltr" type="password" autocomplete="new-password"><button type="button" class="eye" data-eye="npass" aria-label="نمایش رمز">👁</button></div></div>
+    <button class="btn" type="submit" id="codeBtn">تأیید و ورود</button>
     <button class="btn sec" type="button" id="resend" disabled>ارسال دوباره کد</button>
-    <button class="btn sec" type="button" id="edit">ویرایش اطلاعات</button>
+    <button class="btn sec" type="button" id="edit">بازگشت</button>
     <div class="msg" id="codeMsg" role="alert"></div>
-    <div class="dev" id="devBox">⚠️ حالت آزمایشی: به‌جای پیامک/ایمیل، کد شما <b id="devCode"></b> است.</div>
+    <div class="dev" id="devBox">⚠️ حالت آزمایشی: به‌جای ایمیل، کد شما <b id="devCode"></b> است.</div>
   </form>
 </section>
 
@@ -71,13 +88,17 @@
 <script>
 let acctType = 'customer', ctx = null, timer = null;
 const tabLogin = $('#tabLogin'), tabSignup = $('#tabSignup');
+const forms = ['loginForm', 'signupForm', 'forgotForm'];
+function showForm(id) { forms.forEach(f => $('#' + f).classList.toggle('hide', f !== id)); }
 function setTab(t) {
-  const login = t === 'login';
-  tabLogin.classList.toggle('on', login); tabSignup.classList.toggle('on', !login);
-  $('#loginForm').classList.toggle('hide', !login); $('#signupForm').classList.toggle('hide', login);
+  tabLogin.classList.toggle('on', t === 'login'); tabSignup.classList.toggle('on', t === 'signup');
+  $('.tabs').classList.remove('hide'); showForm(t === 'login' ? 'loginForm' : 'signupForm');
 }
 tabLogin.onclick = () => setTab('login'); tabSignup.onclick = () => setTab('signup');
 if (location.hash === '#signup') setTab('signup');
+$('#forgotBtn').onclick = () => { $('.tabs').classList.add('hide'); showForm('forgotForm'); $('#femail').value = $('#lemail').value; };
+$('#backLogin').onclick = () => setTab('login');
+document.querySelectorAll('[data-eye]').forEach(b => b.onclick = () => { const i = document.getElementById(b.dataset.eye); i.type = i.type === 'password' ? 'text' : 'password'; });
 document.querySelectorAll('.type').forEach(b => b.onclick = () => {
   acctType = b.dataset.type;
   document.querySelectorAll('.type').forEach(x => x.classList.toggle('on', x === b));
@@ -86,8 +107,11 @@ document.querySelectorAll('.type').forEach(b => b.onclick = () => {
 function goCode(target, purpose, r) {
   ctx = { target, purpose };
   $('#stepForm').classList.add('hide'); $('#stepCode').classList.remove('hide');
-  const ch = r.channel === 'email' ? 'ایمیل' : 'پیامک';
-  $('#codeSub').textContent = `کد ۶ رقمی از طریق ${ch} برای ${r.channel === 'email' ? target : toFa(target)} ارسال شد.`;
+  const reset = purpose === 'reset';
+  $('#codeTitle').textContent = reset ? 'بازیابی رمز عبور' : 'کد تأیید را وارد کنید';
+  $('#newPassBox').classList.toggle('hide', !reset); $('#npass').value = '';
+  $('#codeBtn').textContent = reset ? 'ثبت رمز جدید و ورود' : 'تأیید و ورود';
+  $('#codeSub').textContent = `کد ۶ رقمی به ایمیل ${target} ارسال شد. پوشه اسپم (هرزنامه) را هم نگاه کنید.`;
   $('#code').value = ''; clearMsg($('#codeMsg')); $('#code').focus();
   showDev(r); countdown(r.resend || 60);
 }
@@ -101,31 +125,42 @@ function countdown(s) {
     btn.textContent = `ارسال دوباره کد (${toFa(s)} ثانیه)`; s--; };
   tick(); timer = setInterval(tick, 1000);
 }
-async function guard(btn, fn) { btn.disabled = true; try { await fn(); } finally { btn.disabled = false; } }
+async function guard(btn, fn) { if (btn) btn.disabled = true; try { await fn(); } finally { if (btn) btn.disabled = false; } }
 
 $('#loginForm').onsubmit = e => { e.preventDefault(); const m = $('#loginMsg'); clearMsg(m);
   guard(e.submitter, async () => {
-    const id = $('#lid').value.trim(); if (!id) return show(m, 'شماره موبایل یا ایمیل را وارد کنید.', 'err');
-    const r = await api('login', { identifier: id });
-    if (!r.ok) return show(m, r.error, 'err');
-    goCode(r.target, 'login', r);
+    const email = $('#lemail').value.trim(), password = $('#lpass').value;
+    if (!email || !password) return show(m, 'ایمیل و رمز عبور را وارد کنید.', 'err');
+    const r = await api('login', { email, password });
+    if (r.ok) return location.href = 'panel.html';
+    if (r.need_verify) { const s = await api('resend', { target: r.target, purpose: 'signup' }); if (s.ok) return goCode(r.target, 'signup', s); }
+    show(m, r.error, 'err');
   }); };
 
 $('#signupForm').onsubmit = e => { e.preventDefault(); const m = $('#signupMsg'); clearMsg(m);
   guard(e.submitter, async () => {
+    if ($('#pass').value !== $('#pass2').value) return show(m, 'رمز عبور و تکرار آن یکسان نیست.', 'err');
     const r = await api('signup', {
       account_type: acctType, first_name: $('#fn').value, last_name: $('#ln').value,
-      business_name: $('#bn').value, mobile: $('#mobile').value, email: $('#email').value,
-      description: $('#desc').value, channel: document.querySelector('input[name=chan]:checked').value,
-      accept_terms: $('#terms').checked });
+      business_name: $('#bn').value, email: $('#email').value, password: $('#pass').value,
+      mobile: $('#mobile').value, description: $('#desc').value, accept_terms: $('#terms').checked });
     if (!r.ok) return show(m, r.error, 'err');
     goCode(r.target, 'signup', r);
+  }); };
+
+$('#forgotForm').onsubmit = e => { e.preventDefault(); const m = $('#forgotMsg'); clearMsg(m);
+  guard(e.submitter, async () => {
+    const r = await api('forgot', { email: $('#femail').value });
+    if (!r.ok) return show(m, r.error, 'err');
+    goCode(r.target, 'reset', r);
   }); };
 
 $('#codeForm').onsubmit = e => { e.preventDefault(); const m = $('#codeMsg'); clearMsg(m);
   guard(e.submitter, async () => {
     const code = $('#code').value.trim(); if (code.length < 6) return show(m, 'کد ۶ رقمی را کامل وارد کنید.', 'err');
-    const r = await api('verify', { target: ctx.target, purpose: ctx.purpose, code });
+    const r = ctx.purpose === 'reset'
+      ? await api('reset_password', { email: ctx.target, code, password: $('#npass').value })
+      : await api('verify', { target: ctx.target, code });
     if (!r.ok) return show(m, r.error, 'err');
     location.href = 'panel.html';
   }); };
