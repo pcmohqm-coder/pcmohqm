@@ -28,7 +28,9 @@ if(document.body.classList.contains('home')){
 var rv=$$('.rv');
 if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.08});rv.forEach(function(x){io.observe(x)})}else rv.forEach(function(x){x.classList.add('in')});
 /* لوگو موشن: تکرار پیوسته و نرم */
-(function(){var v=$('#lmVid');if(!v)return;var sx=$('#vSx'),rd=matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+(function(){var v=$('#lmVid');if(!v)return;var mob=matchMedia&&matchMedia('(max-width:899px)').matches;
+ v.poster=mob?'assets/media/logo-motion-poster-m.webp':'assets/media/logo-motion-poster.webp';v.muted=true;v.src=mob?'assets/media/logo-motion-m.mp4':'assets/media/logo-motion.mp4';
+ var sx=null,rd=matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
  function p(){if(sx)sx.style.display=v.muted?'':'none'}p();
  var sb=$('#vSnd');if(sb)sb.onclick=function(){v.muted=!v.muted;p();if(!v.muted)v.play().catch(function(){})};
  if(rd){v.removeAttribute('autoplay');v.addEventListener('loadedmetadata',function(){v.currentTime=Math.max(0,v.duration-.05)});return}
@@ -82,6 +84,9 @@ function safeU(u){u=(u||'').trim();return /^https?:\/\//i.test(u)?u:''}
 function renderAds(list){var g=$('#adsGrid');if(!g)return;list=(list||[]).filter(function(a){return a&&a.img}).slice(0,2);if(!list.length)return;
  var out=list.map(function(a){var u=safeU(a.url),im='<img src="'+esc(a.img)+'" alt="'+esc(a.title||'تبلیغ')+'" loading="lazy">';return u?'<a class="adB" href="'+esc(u)+'" target="_blank" rel="sponsored noopener">'+im+'</a>':'<div class="adB">'+im+'</div>'});
  if(out.length<2)out.push('<div class="adSlot"><b>اینجا جای تبلیغ شماست</b>پوستر یا بنر برندتان را اینجا نمایش دهید<a href="index.html#request">ثبت درخواست تبلیغ ←</a></div>');g.innerHTML=out.join('')}
+function renderAllClients(list){var g=$('#cgrid');if(!g)return;list=(list||[]).filter(function(c){return c&&c.logo&&c.name});
+ if(!list.length){var e=$('#cempty');if(e)e.hidden=false;return}
+ g.innerHTML=list.map(function(c){var u=safeU(c.url),inner='<span class="cl"><img src="'+esc(c.logo)+'" alt="'+esc(c.name)+'" loading="lazy"></span><span class="cn">'+esc(c.name)+'</span>';return u?'<a class="ci2" href="'+esc(u)+'" target="_blank" rel="noopener nofollow">'+inner+'</a>':'<div class="ci2">'+inner+'</div>'}).join('')}
 function renderClients(list){var sec=$('#clients'),tr=$('#mtrack');if(!sec||!tr)return;list=(list||[]).filter(function(c){return c&&c.logo&&c.name});
  if(!list.length){sec.hidden=true;return}sec.hidden=false;
  var one=function(c){var u=safeU(c.url),inner='<span class="cl"><img src="'+esc(c.logo)+'" alt="'+esc(c.name)+'" loading="lazy"></span><span class="cn">'+esc(c.name)+'</span>';return u?'<a class="ci2" href="'+esc(u)+'" target="_blank" rel="noopener nofollow">'+inner+'</a>':'<div class="ci2">'+inner+'</div>'};
@@ -91,5 +96,5 @@ function renderClients(list){var sec=$('#clients'),tr=$('#mtrack');if(!sec||!tr)
  var clone=set.cloneNode(true);clone.setAttribute('aria-hidden','true');[].forEach.call(clone.querySelectorAll('a'),function(a){a.tabIndex=-1});tr.appendChild(clone);
  tr.style.setProperty('--dur',Math.max(18,set.children.length*3.2)+'s');m.classList.add('go')}
 fetch('content.json',{cache:'no-cache'}).then(function(r){return r.ok?r.json():null}).then(function(d){if(!d)return;
- applySettings(d.settings);renderServices(d.services);renderFaq(d.faq);renderAds(d.ads);renderClients(d.clients)}).catch(function(){});
+ applySettings(d.settings);renderServices(d.services);renderFaq(d.faq);renderAds(d.ads);renderClients(d.clients);renderAllClients(d.clients)}).catch(function(){});
 })();
