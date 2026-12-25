@@ -137,8 +137,27 @@
  "ads": [],
  "clients": [
   {
+   "id": "cmy30dkwb",
    "name": "تابلو سازی قهاری",
-   "logo": "media/my305epj1wrp.webp",
+   "logo": "media/my30dv5ryk86.webp",
+   "cat": "تبلیغات:بنر،چلنیوم،نئون،تابلو ال ای دی و...",
+   "phone": "09118638227",
+   "addr": "",
+   "ig": "tablo.ghahari",
+   "tg": "",
+   "about": "کسب کارت رو بیشتر دیده کن ",
+   "url": ""
+  },
+  {
+   "id": "cmy30ie1g",
+   "name": "",
+   "logo": "",
+   "cat": "",
+   "phone": "",
+   "addr": "",
+   "ig": "",
+   "tg": "",
+   "about": "",
    "url": ""
   }
  ]
