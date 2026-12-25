@@ -60,8 +60,9 @@ function uploadImg(file,max,type){
   return api('/contents/'+path,{method:'PUT',body:JSON.stringify({message:'آپلود تصویر از پنل مدیریت',content:b64s,branch:cfg.branch})}).then(function(r){return r.json().then(function(j){if(!r.ok)throw new Error('آپلود انجام نشد: '+(j.message||r.status));return path})})})}
 function renderMedia(kind){
  var p=$('#p_'+kind);if(!p)return;p.innerHTML='';var isAd=kind==='ads',list=D[kind];
+ if(!isAd){list.forEach(function(c,n){if(!c.id)c.id='c'+n+Date.now().toString(36)});var cs={};list.forEach(function(c){if(c.cat)cs[c.cat]=1});var dl=el('datalist',{id:'catList'});Object.keys(cs).forEach(function(k){dl.appendChild(el('option',{value:k}))});p.appendChild(dl)}
  p.appendChild(el('h3',null,isAd?'بنرهای تبلیغاتی (حداکثر ۲ مورد)':'مشتریان و همکاران (نوار متحرک)'));
- p.appendChild(el('p',{'class':'hint'},isAd?'هر بنر یک عکس افقی (۱۶:۹) و یک لینک دارد. با کلیک روی بنر، لینک باز می‌شود.':'لوگوی هر مشتری، نام و لینک درخواستی او. لوگوی مشتری را با اجازه‌ی خودش قرار بده.'));
+ p.appendChild(el('p',{'class':'hint'},isAd?'هر بنر یک عکس افقی (۱۶:۹) و یک لینک دارد. با کلیک روی بنر، لینک باز می‌شود.':'لوگوی هر مشتری با نام، دسته (صنف)، تماس، آدرس و آیدی‌ها؛ با کلیک روی لوگو صفحه اختصاصی خودش باز می‌شود. لوگوی مشتری را با اجازه‌ی خودش قرار بده.'));
  list.forEach(function(it,i){
   var box=el('div',{'class':'item'}),top=el('div',{'class':'top'});top.appendChild(el('b',null,(isAd?'بنر ':'مشتری ')+(i+1)));
   var up=el('button',{'class':'btn sm',type:'button'},'↑'),dn=el('button',{'class':'btn sm',type:'button'},'↓'),rm=el('button',{'class':'btn sm red',type:'button'},'حذف');
@@ -74,9 +75,9 @@ function renderMedia(kind){
   f.onchange=function(){var fl=f.files[0];if(!fl)return;st.textContent='در حال آپلود...';st.className='msg';
    uploadImg(fl,isAd?1200:400,isAd?'image/jpeg':'image/webp').then(function(path){it[key]=path;pv.src=path+'?v='+Date.now();st.textContent='آپلود شد؛ برای اعمال، «انتشار روی سایت» را بزن.';st.className='msg ok';setDirty(true)}).catch(function(e){st.textContent=e.message||'آپلود انجام نشد';st.className='msg err'})};
   box.appendChild(el('label',null,isAd?'عکس بنر':'لوگو'));box.appendChild(f);box.appendChild(st);
-  (isAd?[['title','عنوان (برای نابینایان/توضیح عکس)'],['url','لینک تبلیغ‌دهنده (https://...)']]:[['name','نام مشتری / صنف'],['url','لینک (https://...)']]).forEach(function(x){box.appendChild(el('label',null,x[1]));var inp=el('input');inp.value=it[x[0]]||'';inp.addEventListener('input',function(){it[x[0]]=inp.value;setDirty(true)});box.appendChild(inp)});
+  (isAd?[['title','عنوان (برای نابینایان/توضیح عکس)'],['url','لینک تبلیغ‌دهنده (https://...)']]:[['name','نام کسب‌وکار'],['cat','دسته / صنف (مثلاً آرایشگاه)'],['phone','شماره تماس'],['addr','آدرس'],['ig','آیدی اینستاگرام (بدون @)'],['tg','آیدی تلگرام (بدون @)'],['about','توضیح کوتاه (اختیاری)'],['url','لینک سایت (https://... اختیاری)']]).forEach(function(x){box.appendChild(el('label',null,x[1]));var inp=el('input');if(x[0]==='cat'){inp.setAttribute('list','catList')}inp.value=it[x[0]]||'';inp.addEventListener('input',function(){it[x[0]]=inp.value;setDirty(true)});box.appendChild(inp)});
   p.appendChild(box)});
- if(!isAd||list.length<2){var add=el('button',{'class':'btn gold',type:'button'},isAd?'+ افزودن بنر':'+ افزودن مشتری');add.onclick=function(){list.push(isAd?{title:'',img:'',url:''}:{name:'',logo:'',url:''});setDirty(true);renderMedia(kind);var it=$$('.item',p);it[it.length-1].scrollIntoView({block:'center'})};p.appendChild(add)}
+ if(!isAd||list.length<2){var add=el('button',{'class':'btn gold',type:'button'},isAd?'+ افزودن بنر':'+ افزودن مشتری');add.onclick=function(){list.push(isAd?{title:'',img:'',url:''}:{id:'c'+Date.now().toString(36),name:'',logo:'',cat:'',phone:'',addr:'',ig:'',tg:'',about:'',url:''});setDirty(true);renderMedia(kind);var it=$$('.item',p);it[it.length-1].scrollIntoView({block:'center'})};p.appendChild(add)}
 }
 function open(d,s){D=d;D.settings=D.settings||{};D.services=D.services||[];D.faq=D.faq||[];D.ads=D.ads||[];D.clients=D.clients||[];sha=s;$('#editor').hidden=false;$('#bar').hidden=false;build();setDirty(false)}
 function load(){

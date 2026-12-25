@@ -84,17 +84,39 @@ function safeU(u){u=(u||'').trim();return /^https?:\/\//i.test(u)?u:''}
 function renderAds(list){var g=$('#adsGrid');if(!g)return;list=(list||[]).filter(function(a){return a&&a.img}).slice(0,2);if(!list.length)return;
  var out=list.map(function(a){var u=safeU(a.url),im='<img src="'+esc(a.img)+'" alt="'+esc(a.title||'تبلیغ')+'" loading="lazy">';return u?'<a class="adB" href="'+esc(u)+'" target="_blank" rel="sponsored noopener">'+im+'</a>':'<div class="adB">'+im+'</div>'});
  if(out.length<2)out.push('<div class="adSlot"><b>اینجا جای تبلیغ شماست</b>پوستر یا بنر برندتان را اینجا نمایش دهید<a href="index.html#request">ثبت درخواست تبلیغ ←</a></div>');g.innerHTML=out.join('')}
+function cpHref(c){return 'client.html?c='+encodeURIComponent(c.id||c.name)}
+function cItem(c){return '<a class="ci2" href="'+cpHref(c)+'"><span class="cl"><img src="'+esc(c.logo)+'" alt="'+esc(c.name)+'" loading="lazy"></span><span class="cn">'+esc(c.name)+'</span></a>'}
 function renderAllClients(list){var g=$('#cgrid');if(!g)return;list=(list||[]).filter(function(c){return c&&c.logo&&c.name});
  if(!list.length){var e=$('#cempty');if(e)e.hidden=false;return}
- g.innerHTML=list.map(function(c){var u=safeU(c.url),inner='<span class="cl"><img src="'+esc(c.logo)+'" alt="'+esc(c.name)+'" loading="lazy"></span><span class="cn">'+esc(c.name)+'</span>';return u?'<a class="ci2" href="'+esc(u)+'" target="_blank" rel="noopener nofollow">'+inner+'</a>':'<div class="ci2">'+inner+'</div>'}).join('')}
+ var cats={},order=[];list.forEach(function(c){var k=(c.cat||'').trim()||'سایر';if(!cats[k]){cats[k]=[];order.push(k)}cats[k].push(c)});
+ var chips=$('#ccats'),cur='',q='';
+ function draw(){var h='',n=0;order.forEach(function(k){if(cur&&cur!==k)return;var l=cats[k].filter(function(c){return !q||c.name.indexOf(q)>-1});if(!l.length)return;n+=l.length;
+   h+='<section class="cgrp"><h2 class="cgt">'+esc(k)+' <small>'+l.length+'</small></h2><div class="cgrid">'+l.map(cItem).join('')+'</div></section>'});
+  g.innerHTML=h||'<p class="cempty">موردی پیدا نشد.</p>'}
+ function mkChips(){if(!chips)return;if(order.length<2){chips.hidden=true;return}
+  chips.innerHTML=['']. concat(order).map(function(k){return '<button type="button" class="cchip'+(k===cur?' on':'')+'" data-c="'+esc(k)+'">'+(k?esc(k)+' <small>'+cats[k].length+'</small>':'همه <small>'+list.length+'</small>')+'</button>'}).join('');
+  [].forEach.call(chips.querySelectorAll('button'),function(b){b.onclick=function(){cur=b.getAttribute('data-c');mkChips();draw()}})}
+ var s=$('#csearch');if(s){s.hidden=list.length<10;s.oninput=function(){q=s.value.trim();draw()}}
+ mkChips();draw()}
+function renderClientPage(list){var box=$('#cpage');if(!box)return;var id=new URLSearchParams(location.search).get('c')||'';
+ var c=(list||[]).filter(function(x){return x&&(x.id===id||x.name===id)})[0];
+ if(!c){box.innerHTML='<p class="cempty">این مشتری پیدا نشد.</p>';return}
+ document.title=c.name+' | خدمات دیجیتال محمد';
+ var ph=(c.phone||'').replace(/[^\d+]/g,''),ig=(c.ig||'').replace(/[^\w.]/g,''),tg=(c.tg||'').replace(/[^\w]/g,''),u=safeU(c.url),b='';
+ if(ph)b+='<a class="btn gold" href="tel:'+esc(ph)+'">📞 '+esc(c.phone)+'</a>';
+ if(c.addr)b+='<a class="btn line" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(c.addr)+'">📍 مشاهده روی نقشه</a>';
+ if(ig)b+='<a class="btn line" target="_blank" rel="noopener nofollow" href="https://www.instagram.com/'+esc(ig)+'"><img class="soc" src="assets/icons/instagram.png" alt="" width="22" height="22"> @'+esc(ig)+'</a>';
+ if(tg)b+='<a class="btn line" target="_blank" rel="noopener nofollow" href="https://t.me/'+esc(tg)+'"><img class="soc" src="assets/icons/telegram.png" alt="" width="22" height="22"> @'+esc(tg)+'</a>';
+ if(u)b+='<a class="btn line" target="_blank" rel="noopener nofollow" href="'+esc(u)+'">🌐 مشاهده سایت</a>';
+ box.innerHTML='<div class="cpHead"><span class="cl big"><img src="'+esc(c.logo)+'" alt="'+esc(c.name)+'"></span><h1 class="title">'+esc(c.name)+'</h1>'+(c.cat?'<span class="cpCat">'+esc(c.cat)+'</span>':'')+(c.about?'<p class="subt">'+esc(c.about)+'</p>':'')+'</div>'+(c.addr?'<p class="cpAddr">📍 '+esc(c.addr)+'</p>':'')+'<div class="cpBtns">'+b+'</div>'}
 function renderClients(list){var sec=$('#clients'),tr=$('#mtrack');if(!sec||!tr)return;list=(list||[]).filter(function(c){return c&&c.logo&&c.name});
  if(!list.length){sec.hidden=true;return}sec.hidden=false;
- var one=function(c){var u=safeU(c.url),inner='<span class="cl"><img src="'+esc(c.logo)+'" alt="'+esc(c.name)+'" loading="lazy"></span><span class="cn">'+esc(c.name)+'</span>';return u?'<a class="ci2" href="'+esc(u)+'" target="_blank" rel="noopener nofollow">'+inner+'</a>':'<div class="ci2">'+inner+'</div>'};
+ var one=function(c){var inner='<span class="cl"><img src="'+esc(c.logo)+'" alt="'+esc(c.name)+'" loading="lazy"></span><span class="cn">'+esc(c.name)+'</span>';return '<a class="ci2" href="'+cpHref(c)+'">'+inner+'</a>'};
  var h=list.map(one).join('');var m=$('#marq');
  /* repeat until one set is wider than the viewport, then duplicate for the seamless loop */
  tr.innerHTML='<div class="mset">'+h+'</div>';var set=tr.firstChild,n=0;while(set.scrollWidth<m.clientWidth+40&&n<8){set.insertAdjacentHTML('beforeend',h);n++}
  var clone=set.cloneNode(true);clone.setAttribute('aria-hidden','true');[].forEach.call(clone.querySelectorAll('a'),function(a){a.tabIndex=-1});tr.appendChild(clone);
  tr.style.setProperty('--dur',Math.max(18,set.children.length*3.2)+'s');m.classList.add('go')}
 fetch('content.json',{cache:'no-cache'}).then(function(r){return r.ok?r.json():null}).then(function(d){if(!d)return;
- applySettings(d.settings);renderServices(d.services);renderFaq(d.faq);renderAds(d.ads);renderClients(d.clients);renderAllClients(d.clients)}).catch(function(){});
+ applySettings(d.settings);renderServices(d.services);renderFaq(d.faq);renderAds(d.ads);renderClients(d.clients);renderAllClients(d.clients);renderClientPage(d.clients)}).catch(function(){});
 })();
