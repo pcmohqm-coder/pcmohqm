@@ -1,4 +1,4 @@
-:root{--bg:#060505;--s1:#222324;--s2:#2c2e31;--line:#434B55;--text:#F1F4F2;--muted:#8E939B;--gold:#FBB503;--gold2:#FDD009;--tq:#6E96F0;--blue:#0245D4;--red:#ff7b7b;--ok:#6be3a0}
+:root{--bg:#060505;--s1:#222324;--s2:#2c2e31;--line:#434B55;--text:#F1F4F2;--muted:#8E939B;--gold:#F6AB03;--gold2:#FCD712;--tq:#61DCFA;--blue:#0245D4;--red:#ff7b7b;--ok:#6be3a0}
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(900px 500px at 85% -10%,rgba(2,69,212,.25),transparent 60%),var(--bg);color:var(--text);font-family:var(--f-body,Vazirmatn,sans-serif);line-height:1.9;padding-bottom:96px}
 .aw{width:min(980px,calc(100% - 28px));margin:auto}
 .ah{background:rgba(6,5,5,.95);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:20}.ah .aw{display:flex;align-items:center;gap:12px;min-height:64px;flex-wrap:wrap}
@@ -6,7 +6,7 @@
 .card{background:var(--s1);border:1px solid var(--line);border-radius:20px;padding:18px;margin:16px 0}.card h2,.card h3{margin:0 0 8px;font-size:19px;color:var(--gold2)}
 .hint{color:var(--muted);font-size:13px;margin:0 0 12px}
 label{display:block;font-size:13px;font-weight:700;margin:10px 0 4px}
-input,select,textarea{width:100%;font:inherit;font-size:14px;color:var(--text);background:#0c0a07;border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;outline:none}
+input,select,textarea{width:100%;font:inherit;font-size:14px;color:var(--text);background:#060505;border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;outline:none}
 input:focus,select:focus,textarea:focus{border-color:var(--tq)}textarea{min-height:84px;resize:vertical}
 .grid2{display:grid;gap:10px}@media(min-width:700px){.grid2{grid-template-columns:1fr 1fr}.fields{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}.fields .full{grid-column:1/-1}}
 .btn{display:inline-flex;align-items:center;justify-content:center;border:1.5px solid var(--line);background:var(--s2);color:var(--text);font:inherit;font-weight:700;font-size:13.5px;border-radius:12px;padding:9px 16px;cursor:pointer}

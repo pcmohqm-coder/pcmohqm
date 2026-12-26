@@ -53,6 +53,7 @@ var b1=$('#sendTelegram'),b2=$('#sendEitaa');if(b1)b1.addEventListener('click',f
 /* ===== محتوای قابل ویرایش (content.json) ===== */
 var BASES={eitaa_channel:'https://eitaa.com/',telegram_channel:'https://t.me/',instagram:'https://www.instagram.com/',aparat:'https://www.aparat.com/',rubika:'https://rubika.ir/page/'},SUF={aparat:'/short-videos'};
 var T={};
+function setPf(s){var b=(s||{})["pf.base"];if(!b||!/^https:\/\//.test(b))b="https://www.pcmohqm.ir/portfolio.html";$$("#pfs .pfi").forEach(function(a){a.href=b.replace(/#.*$/,"")+"#"+a.dataset.c})}
 function applySettings(s){if(!s)return;T=s;
  $$('[data-k]').forEach(function(el){var v=s[el.getAttribute('data-k')];if(v!=null&&v!=='')el.textContent=v});
  Object.keys(BASES).forEach(function(k){var v=s[k];if(!v||!/^[A-Za-z0-9_.]{3,40}$/.test(v))return;
@@ -108,15 +109,16 @@ function renderClientPage(list){var box=$('#cpage');if(!box)return;var id=new UR
  if(ig)b+='<a class="btn line" target="_blank" rel="noopener nofollow" href="https://www.instagram.com/'+esc(ig)+'"><img class="soc" src="assets/icons/instagram.png" alt="" width="22" height="22"> @'+esc(ig)+'</a>';
  if(tg)b+='<a class="btn line" target="_blank" rel="noopener nofollow" href="https://t.me/'+esc(tg)+'"><img class="soc" src="assets/icons/telegram.png" alt="" width="22" height="22"> @'+esc(tg)+'</a>';
  if(u)b+='<a class="btn line" target="_blank" rel="noopener nofollow" href="'+esc(u)+'">🌐 مشاهده سایت</a>';
- box.innerHTML='<div class="cpHead"><span class="cl big"><img src="'+esc(c.logo)+'" alt="'+esc(c.name)+'"></span><h1 class="title">'+esc(c.name)+'</h1>'+(c.cat?'<span class="cpCat">'+esc(c.cat)+'</span>':'')+(c.about?'<p class="subt">'+esc(c.about)+'</p>':'')+'</div>'+(c.addr?'<p class="cpAddr">📍 '+esc(c.addr)+'</p>':'')+'<div class="cpBtns">'+b+'</div>'}
+ box.innerHTML='<div class="cpHead"><span class="cl big"><img src="'+esc(c.logo)+'" alt="'+esc(c.name)+'"></span><h1 class="title">'+esc(c.name)+'</h1>'+(c.cat?'<span class="cpCat">'+esc(c.cat)+'</span>':'')+(c.about?'<p class="subt">'+esc(c.about)+'</p>':'')+'</div>'+(c.photo?'<div class="cpPhoto"><img src="'+esc(c.photo)+'" alt="'+esc(c.name)+'" loading="lazy"></div>':'')+(c.addr?'<p class="cpAddr">📍 '+esc(c.addr)+'</p>':'')+'<div class="cpBtns">'+b+'</div>'}
 function renderClients(list){var sec=$('#clients'),tr=$('#mtrack');if(!sec||!tr)return;list=(list||[]).filter(function(c){return c&&c.logo&&c.name});
  if(!list.length){sec.hidden=true;return}sec.hidden=false;
  var one=function(c){var inner='<span class="cl"><img src="'+esc(c.logo)+'" alt="'+esc(c.name)+'" loading="lazy"></span><span class="cn">'+esc(c.name)+'</span>';return '<a class="ci2" href="'+cpHref(c)+'">'+inner+'</a>'};
  var h=list.map(one).join('');var m=$('#marq');
- /* repeat until one set is wider than the viewport, then duplicate for the seamless loop */
- tr.innerHTML='<div class="mset">'+h+'</div>';var set=tr.firstChild,n=0;while(set.scrollWidth<m.clientWidth+40&&n<8){set.insertAdjacentHTML('beforeend',h);n++}
+ /* بدون تکرار: اگر همه‌ی لوگوها در عرض صفحه جا شوند ثابت و وسط‌چین می‌مانند؛ فقط وقتی بیشتر شدند نوار حرکت می‌کند */
+ tr.innerHTML='<div class="mset">'+h+'</div>';var set=tr.firstChild;m.classList.remove('go','still');tr.style.removeProperty('--dur');
+ if(set.scrollWidth<=m.clientWidth-24){m.classList.add('still');return}
  var clone=set.cloneNode(true);clone.setAttribute('aria-hidden','true');[].forEach.call(clone.querySelectorAll('a'),function(a){a.tabIndex=-1});tr.appendChild(clone);
- tr.style.setProperty('--dur',Math.max(18,set.children.length*3.2)+'s');m.classList.add('go')}
+ tr.style.setProperty('--dur',Math.max(18,list.length*5)+'s');m.classList.add('go')}
 fetch('content.json',{cache:'no-cache'}).then(function(r){return r.ok?r.json():null}).then(function(d){if(!d)return;
- applySettings(d.settings);renderServices(d.services);renderFaq(d.faq);renderAds(d.ads);renderClients(d.clients);renderAllClients(d.clients);renderClientPage(d.clients)}).catch(function(){});
+ applySettings(d.settings);setPf(d.settings);renderServices(d.services);renderFaq(d.faq);renderAds(d.ads);renderClients(d.clients);renderAllClients(d.clients);renderClientPage(d.clients)}).catch(function(){});
 })();
