@@ -1,11 +1,5 @@
 User-agent: *
 Allow: /
-Disallow: /api/
-Disallow: /data/
-Disallow: /uploads/
-Disallow: /panel.html
-Disallow: /auth.html
 Disallow: /admin.html
-Disallow: /admin-setup.html
 
-Sitemap: https://pcmohqm.ir/sitemap.xml
+Sitemap: https://pcmohqm-coder.github.io/pcmohqm/sitemap.xml
