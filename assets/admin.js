@@ -95,6 +95,13 @@ function load(){
   if(r.status===404){throw new Error('مخزن یا فایل content.json پیدا نشد. اگر مخزن خصوصی است، دسترسی توکن را بررسی کن.')}
   return r.json()}).then(function(j){open(JSON.parse(unb64(j.content)),j.sha);msg('متصل شد. می‌توانی ویرایش کنی و «انتشار روی سایت» را بزنی.','ok')}).catch(function(e){msg(e.message||'خطا در اتصال','err')});
 }
+function pushSitemap(){
+ var base='https://'+cfg.repo.split('/')[0]+'.github.io/'+cfg.repo.split('/')[1]+'/',today=new Date().toISOString().slice(0,10);
+ var urls=['','clients.html','about.html','faq.html'].map(function(u){return base+u}).concat((D.clients||[]).filter(function(c){return c&&c.name}).map(function(c){return base+'client.html?c='+encodeURIComponent(c.id||c.name)}));
+ var xml='<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+urls.map(function(u){return '  <url><loc>'+u.replace(/&/g,'&amp;')+'</loc><lastmod>'+today+'</lastmod></url>'}).join('\n')+'\n</urlset>\n';
+ api('/contents/sitemap.xml?ref='+encodeURIComponent(cfg.branch),{cache:'no-store'}).then(function(r){return r.ok?r.json():{}}).then(function(j){
+  var b={message:'به‌روزرسانی نقشه سایت',content:b64(xml),branch:cfg.branch};if(j&&j.sha)b.sha=j.sha;return api('/contents/sitemap.xml',{method:'PUT',body:JSON.stringify(b)})}).catch(function(){});
+}
 function publish(){
  if(!cfg.token){msg('برای انتشار مستقیم، توکن را در بخش اتصال وارد کن (یا فایل را دانلود و در مخزن جایگزین کن).','err');window.scrollTo({top:0,behavior:'smooth'});return}
  var btn=$('#publish');btn.disabled=true;btn.textContent='در حال انتشار...';
@@ -102,7 +109,7 @@ function publish(){
  api('/contents/content.json',{method:'PUT',body:JSON.stringify(body)}).then(function(r){return r.json().then(function(j){return{ok:r.ok,j:j,s:r.status}})}).then(function(x){
   btn.disabled=false;btn.textContent='انتشار روی سایت';
   if(!x.ok){msg(x.s===409?'نسخه‌ی فایل روی GitHub تغییر کرده؛ دوباره «اتصال و بارگذاری» را بزن.':('انتشار انجام نشد: '+(x.j.message||x.s)),'err');window.scrollTo({top:0,behavior:'smooth'});return}
-  sha=x.j.content.sha;setDirty(false);msg('منتشر شد. تغییرات تا ۱ تا ۲ دقیقه دیگر روی سایت دیده می‌شود.','ok');window.scrollTo({top:0,behavior:'smooth'})}).catch(function(){btn.disabled=false;btn.textContent='انتشار روی سایت';msg('خطا در اتصال به اینترنت.','err')});
+  sha=x.j.content.sha;pushSitemap();setDirty(false);msg('منتشر شد. تغییرات تا ۱ تا ۲ دقیقه دیگر روی سایت دیده می‌شود.','ok');window.scrollTo({top:0,behavior:'smooth'})}).catch(function(){btn.disabled=false;btn.textContent='انتشار روی سایت';msg('خطا در اتصال به اینترنت.','err')});
 }
 $('#connect').onclick=load;
 $('#forget').onclick=function(){cfg.token='';$('#token').value='';try{localStorage.setItem('sp_admin_cfg',JSON.stringify(Object.assign({},cfg,{token:''})))}catch(e){}msg('توکن از این مرورگر پاک شد.','ok')};

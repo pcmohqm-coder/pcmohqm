@@ -64,7 +64,7 @@ function applySettings(s){if(!s)return;T=s;
  var tu=$('#toastGo');if(tu&&/^https?:\/\//.test(s['toast.url']||''))tu.href=s['toast.url'];
 }
 function renderServices(list){var g=$('#svcGrid');if(!g||!list||!list.length)return;
- g.innerHTML=list.map(function(s,i){return '<article class="svc k'+(i%5)+'"><button class="svcHead" type="button" aria-expanded="false" aria-controls="sm'+i+'"><span class="ci"><svg viewBox="0 0 24 24" aria-hidden="true">'+(ICONS[s.icon]||ICONS.star)+'</svg></span><h3>'+esc(s.title)+'</h3><p>'+esc(s.desc)+'</p><span class="svcTog">توضیح بیشتر <i aria-hidden="true">▾</i></span></button><div class="svcBody" id="sm'+i+'" hidden><p>'+esc(s.more||s.desc)+'</p><a class="svcCta" href="index.html#request" data-svc="'+esc(s.title)+'">'+esc(s.link||'درخواست این خدمت')+' ←</a></div></article>'}).join('');
+ g.innerHTML=list.map(function(s,i){return '<article class="svc k'+(i%5)+'"><button class="svcHead" type="button" aria-expanded="false" aria-controls="sm'+i+'"><span class="ci"><svg viewBox="0 0 24 24" aria-hidden="true">'+(ICONS[s.icon]||ICONS.star)+'</svg></span><h3>'+esc(s.title)+'</h3><p>'+esc(s.desc)+'</p><span class="svcTog">توضیح بیشتر <i aria-hidden="true">▾</i></span></button><div class="svcBody" id="sm'+i+'" hidden><p>'+esc(s.more||s.desc)+'</p><a class="svcCta" href="'+esc(/^https:\/\//.test(s.href||'')?s.href:'index.html#request')+'" data-svc="'+esc(s.title)+'">'+esc(s.link||'درخواست این خدمت')+' ←</a></div></article>'}).join('');
  bindServices();
  var sel=$('#service');if(sel){var cur=sel.value;sel.innerHTML='<option value="">انتخاب کنید...</option>'+list.map(function(x){return '<option>'+esc(x.title)+'</option>'}).join('')+'<option>سایر</option>';sel.value=cur}}
 function renderFaq(list){var f=$('#faqList');if(!f||!list||!list.length)return;var n=parseInt(f.getAttribute('data-limit')||'0',10);if(n)list=list.slice(0,n);
@@ -102,7 +102,19 @@ function renderAllClients(list){var g=$('#cgrid');if(!g)return;list=(list||[]).f
 function renderClientPage(list){var box=$('#cpage');if(!box)return;var id=new URLSearchParams(location.search).get('c')||'';
  var c=(list||[]).filter(function(x){return x&&(x.id===id||x.name===id)})[0];
  if(!c){box.innerHTML='<p class="cempty">این مشتری پیدا نشد.</p>';return}
- document.title=c.name+' | خدمات دیجیتال محمد';
+
+ document.title=c.name+(c.cat?' — '+c.cat:'')+' | خدمات دیجیتال محمد';
+ (function(){var base=location.origin+location.pathname,url=base+'?c='+encodeURIComponent(c.id||c.name),desc=(c.about||(c.name+(c.cat?'، '+c.cat:'')+(c.addr?' — '+c.addr:'')+'؛ از مشتریان و همکاران خدمات دیجیتال محمد.')).replace(/\s+/g,' ').slice(0,300);
+  function mt(sel,attr,key,val){var e=document.querySelector(sel);if(!e){e=document.createElement('meta');e.setAttribute(attr,key);document.head.appendChild(e)}e.setAttribute('content',val)}
+  mt('meta[name=description]','name','description',desc);mt('meta[name=robots]','name','robots','index,follow,max-image-preview:large');
+  mt('meta[property="og:title"]','property','og:title',c.name+' | خدمات دیجیتال محمد');mt('meta[property="og:description"]','property','og:description',desc);mt('meta[property="og:url"]','property','og:url',url);
+  if(c.photo||c.logo){var im=new URL(c.photo||c.logo,location.href).href;mt('meta[property="og:image"]','property','og:image',im)}
+  var cn=document.querySelector('link[rel=canonical]');if(!cn){cn=document.createElement('link');cn.rel='canonical';document.head.appendChild(cn)}cn.href=url;
+  var ld={'@context':'https://schema.org','@type':'LocalBusiness','name':c.name,'url':url,'description':desc};
+  if(c.logo)ld.logo=new URL(c.logo,location.href).href;if(c.photo)ld.image=new URL(c.photo,location.href).href;else if(c.logo)ld.image=ld.logo;
+  if(c.cat)ld.additionalType=c.cat;if(c.phone)ld.telephone=c.phone;if(c.addr)ld.address={'@type':'PostalAddress','streetAddress':c.addr,'addressCountry':'IR'};
+  var sa=[];if(c.ig)sa.push('https://www.instagram.com/'+String(c.ig).replace(/[^\w.]/g,''));if(c.tg)sa.push('https://t.me/'+String(c.tg).replace(/[^\w]/g,''));if(safeU(c.url))sa.push(safeU(c.url));if(sa.length)ld.sameAs=sa;
+  var sc=document.createElement('script');sc.type='application/ld+json';sc.textContent=JSON.stringify(ld);document.head.appendChild(sc)})();
  var ph=(c.phone||'').replace(/[^\d+]/g,''),ig=(c.ig||'').replace(/[^\w.]/g,''),tg=(c.tg||'').replace(/[^\w]/g,''),u=safeU(c.url),b='';
  if(ph)b+='<a class="btn gold" href="tel:'+esc(ph)+'">📞 '+esc(c.phone)+'</a>';
  if(c.addr)b+='<a class="btn line" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(c.addr)+'">📍 مشاهده روی نقشه</a>';
